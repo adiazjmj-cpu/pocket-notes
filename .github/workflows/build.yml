@@ -1,4 +1,4 @@
-# Build Pocket Notes for macOS and Windows.
+# Build Portable Notes for macOS and Windows.
 #
 # This workflow assumes the GitHub repository's root IS this desktop project
 # (the contents of desktop/ pushed as the repo root). See README.md.
@@ -6,9 +6,9 @@
 # installers as run artifacts — nothing is built on the developer's machine.
 #
 # Outputs:
-#   macOS Apple Silicon (arm64):  Pocket Notes_<version>_aarch64.dmg
-#   macOS Intel (x86_64):        Pocket Notes_<version>_x64.dmg
-#   Windows (x86_64):            Pocket Notes_<version>_x64.msi and ..._x64-setup.exe (NSIS)
+#   macOS Apple Silicon (arm64):  Portable Notes_<version>_aarch64.dmg
+#   macOS Intel (x86_64):        Portable Notes_<version>_x64.dmg
+#   Windows (x86_64):            Portable Notes_<version>_x64.msi and ..._x64-setup.exe (NSIS)
 #
 # iOS is NOT built here — it needs a paid Apple Developer Program membership
 # ($99/year), which the project does not have yet. See README.md.
@@ -84,35 +84,35 @@ jobs:
       - name: Upload the installers
         uses: actions/upload-artifact@v4
         with:
-          name: pocket-notes-${{ matrix.target }}
+          name: portable-notes-${{ matrix.target }}
           path: src-tauri/target/${{ matrix.target }}/release/bundle/
           if-no-files-found: error
 
-      # Publish this platform's installers to the v39.0.0 GitHub Release.
+      # Publish this platform's installers to the v39.0.1 GitHub Release.
       # Each matrix job uploads only its own platform's files to the same
       # release tag, so the Release ends up with all four installers:
-      #   Pocket Notes_39.0.0_aarch64.dmg (Mac Apple Silicon)
-      #   Pocket Notes_39.0.0_x64.dmg     (Mac Intel)
-      #   Pocket Notes_39.0.0_x64.msi     (Windows)
-      #   Pocket Notes_39.0.0_x64-setup.exe (Windows, NSIS)
+      #   Portable Notes_39.0.1_aarch64.dmg (Mac Apple Silicon)
+      #   Portable Notes_39.0.1_x64.dmg     (Mac Intel)
+      #   Portable Notes_39.0.1_x64.msi     (Windows)
+      #   Portable Notes_39.0.1_x64-setup.exe (Windows, NSIS)
       # Those release assets are the direct download links the Suite page
       # points at, so nobody has to navigate GitHub to get the app.
-      # The tag name tracks the Cargo version (39.0.0); bump it together.
-      - name: Publish to the v39.0.0 Release
+      # The tag name tracks the Cargo version (39.0.1); bump it together.
+      - name: Publish to the v39.0.1 Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v39.0.0
-          name: Pocket Notes v39.0.0
+          tag_name: v39.0.1
+          name: Portable Notes v39.0.1
           body: |
-            Pocket Notes v39.0.0 — local-first notes for Mac and Windows.
+            Portable Notes v39.0.1 — local-first notes for Mac and Windows.
             Download the installer for your computer below. No account, no cloud, no subscription.
 
-            What's new in v39 (from the OneNote comparison):
-            - Created date under the title — every page now shows when it was created, not just when it was last edited, so imported notes keep their true dates.
-            - Named styles — Heading 1, Heading 2, Heading 3, Quote, and Code, from a Style dropdown in the toolbar.
-            - To Do and Important tags — one-click checkbox lines and star-marked lines.
-            - Insert Date and Date+Time stamps — put today's date (or date and time) into a page at the cursor.
-            - Section colour — colour-code a section from the sidebar (already in v38, verified working).
+            What's new in 39.0.1 — the desktop app now carries the same web code as the webapp (Rounds 6–15):
+            - Full HTML editor — edit a page's code directly, or edit visually with tools; preview before saving.
+            - 30 insert types with a contextual tweak panel, plus a built-in HTML Showcase sample.
+            - HTML pages reflow on narrow screens, with a Mobile/Desktop preview toggle.
+            - External links ask first and open in your browser; links inside HTML pages no longer trap the viewer.
+            - Gestures work on white space, the toolbar stays put, and voice notes take a short label.
           draft: false
           prerelease: false
           files: |
